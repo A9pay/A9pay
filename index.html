@@ -20,7 +20,6 @@
             user-select: none;
         }
 
-        /* Full 6D White Theme (Login-page inspired) */
         .auth-white-6d, .white-6d-shell {
             background: linear-gradient(145deg, #ffffff 0%, #f8fafc 55%, #eef2ff 100%);
             color: #0f172a;
@@ -56,17 +55,6 @@
 
         .perspective-1000 { perspective: 1000px; }
 
-        .card-6d {
-            background: linear-gradient(145deg, #ffffff, #f1f5f9);
-            border: 1px solid #e2e8f0;
-            box-shadow:
-                14px 14px 30px rgba(15, 23, 42, 0.10),
-                -10px -10px 24px rgba(255, 255, 255, 0.95),
-                inset 0 2px 2px rgba(255, 255, 255, 1);
-            transform-style: preserve-3d;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
         .wallet-card-3d {
             background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
             border: 1px solid rgba(255, 255, 255, 0.28);
@@ -86,7 +74,6 @@
             position: relative;
         }
 
-        /* Full 6D Tactile Buttons */
         .btn-6d {
             position: relative;
             transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -257,7 +244,7 @@
         </div>
     </div>
 
-    <!-- USER APP CONTAINER (FULL 6D WHITE) -->
+    <!-- USER APP CONTAINER -->
     <div id="user-app-container" class="app-shell flex flex-col justify-between pb-24">
 
         <!-- AUTH SCREEN -->
@@ -353,7 +340,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Requested label: Top Up Balance ONLY (Binance/bKash/Nagad stay inside modal) -->
                     <button onclick="openTopUpModal()" class="w-full mt-3 py-3.5 px-4 rounded-2xl btn-6d btn-3d-amber flex items-center justify-center gap-2 font-extrabold text-sm text-white">
                         <i class="fa-solid fa-plus-circle text-base"></i>
                         <span id="lbl-topup-btn">Top Up Balance</span>
@@ -381,7 +367,7 @@
                 </div>
             </section>
 
-            <!-- GATEWAYS TAB (Tiny OTP button right beside number) -->
+            <!-- GATEWAYS TAB -->
             <section id="tab-gateways" class="hidden p-4 space-y-5">
                 <div class="card-6d-white rounded-3xl p-5">
                     <h2 class="text-lg font-bold text-slate-900 mb-3">Add Payment Gateway</h2>
@@ -436,7 +422,7 @@
                 </div>
             </section>
 
-            <!-- SETTINGS TAB (Bangla, English, China, Hindi + 6D KYC & Support same size as Logout) -->
+            <!-- SETTINGS TAB -->
             <section id="tab-settings" class="hidden p-4 space-y-4">
                 <div class="card-6d-white rounded-3xl p-5 space-y-4">
                     <div class="flex items-center justify-between">
@@ -444,7 +430,6 @@
                         <span id="settings-kyc-status" class="text-xs px-2.5 py-1 rounded-full font-bold bg-amber-100 text-amber-700">KYC: Unverified</span>
                     </div>
 
-                    <!-- Language Switcher: Bangla, English, China, Hindi -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                         <label class="block text-xs font-bold text-slate-700"><i class="fa-solid fa-language text-indigo-600 mr-1"></i> Language</label>
                         <div class="grid grid-cols-4 gap-1.5">
@@ -455,7 +440,6 @@
                         </div>
                     </div>
 
-                    <!-- 6D KYC Button (full size matching Logout) -->
                     <button type="button" onclick="toggleSettingsBox('kyc-box')" class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-white btn-6d btn-3d-purple text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-id-card"></i>
                         <span id="lbl-kyc-btn">KYC Verification</span>
@@ -478,7 +462,6 @@
                         <button type="submit" class="w-full py-3 rounded-xl font-bold text-white btn-6d btn-3d-emerald text-xs">Submit KYC Info</button>
                     </form>
 
-                    <!-- Change Number & Password -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
                         <button type="button" onclick="toggleSettingsBox('number-box')" class="w-full text-left text-xs font-bold text-slate-800 flex justify-between items-center">
                             <span><i class="fa-solid fa-mobile-retro text-cyan-600 mr-2"></i>Change Number</span>
@@ -502,7 +485,6 @@
                         </form>
                     </div>
 
-                    <!-- Support 24/7 (exact same size as Logout) -->
                     <a href="https://t.me/Novapay3d" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-2xl font-extrabold text-white btn-6d btn-3d-cyan text-sm flex items-center justify-center gap-2">
                         <i class="fa-solid fa-headset"></i>
                         <span id="lbl-support-btn">Support 24/7</span>
@@ -538,7 +520,7 @@
         </nav>
     </div>
 
-    <!-- TOP UP MODAL (Binance & bKash/Nagad stay inside here) -->
+    <!-- TOP UP MODAL -->
     <div id="topup-modal" class="hidden fixed inset-0 z-[90] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="card-6d-white rounded-3xl w-full max-w-md p-5 space-y-4 my-auto">
             <div class="flex items-center justify-between border-b border-slate-200 pb-3">
@@ -664,22 +646,21 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "novapay_3d_system_v2";
+        const STORAGE_KEY = "a9pay3_system_v3";
         const BACKUP_STORAGE_KEY = STORAGE_KEY + "_permanent_backup";
         const DEFAULT_ADMIN_PASSWORD = "Mraj24h@#$@#$";
-        const FIREBASE_DB_PATH = "novapay_3d_system_v2";
-        // Server URL for real OTP sending (replace with your deployed Node.js server URL)
+        const FIREBASE_DB_PATH = "a9pay3_system_v3";
         const OTP_SERVER_URL = localStorage.getItem("a9pay_otp_server_url") || "http://localhost:3000";
 
         const FIREBASE_CONFIG = {
-            apiKey: "AIzaSyBjovnkGtXcP3TSyK86fYWgtRi9xKiGNgM",
-            authDomain: "nova3d-c042e.firebaseapp.com",
-            databaseURL: "https://nova3d-c042e-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "nova3d-c042e",
-            storageBucket: "nova3d-c042e.firebasestorage.app",
-            messagingSenderId: "210523027158",
-            appId: "1:210523027158:web:6bf0426529a7a0661f7b77",
-            measurementId: "G-CF21MTZFY0"
+            apiKey: "AIzaSyAwNUwTV-4mYdx1kUkqvwFTzTxOui5GYyM",
+            authDomain: "a9pay3.firebaseapp.com",
+            databaseURL: "https://a9pay3-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "a9pay3",
+            storageBucket: "a9pay3.firebasestorage.app",
+            messagingSenderId: "642523995281",
+            appId: "1:642523995281:web:469319d7dbb1bb6c92f330",
+            measurementId: "G-MCNPV0XM36"
         };
 
         const I18N = {
@@ -721,6 +702,12 @@
         let db = loadDB(), liveDemoFeed = [], fbDb = null, isFirebaseConfigured = false, isApplyingRemoteSync = false, currentAdminSection = "topup";
         let logoTapCount = 0, logoTapTimer = null, pendingOtpTarget = { signup: null, gateway: null, profileEmail: null, forgotEmail: null }, procTimerInterval = null;
 
+        function normalizePhone(p) {
+            let digits = String(p || "").replace(/\D/g, "");
+            if (digits.startsWith("880") && digits.length === 13) digits = "0" + digits.slice(3);
+            return digits;
+        }
+
         function setLanguage(lang) {
             db.language = I18N[lang] ? lang : "en";
             saveDB();
@@ -742,18 +729,20 @@
 
         const localOtpStore = {};
         function issueLocalOtp(channel, target, purpose) {
-            const key = `${channel}:${purpose}:${target}`;
+            const normTarget = channel === "sms" ? normalizePhone(target) : String(target || "").trim().toLowerCase();
+            const key = `${channel}:${purpose}:${normTarget}`;
             const code = String(Math.floor(100000 + Math.random() * 900000));
             localOtpStore[key] = { code, expiresAt: Date.now() + 5 * 60 * 1000 };
             return code;
         }
 
         async function requestServerOtp(channel, target, purpose) {
+            const cleanTarget = channel === "sms" ? normalizePhone(target) : String(target || "").trim().toLowerCase();
             const endpoint = channel === "email" ? "/api/otp/send-email" : "/api/otp/send-sms";
-            const payload = channel === "email" ? { email: target, purpose } : { phone: target, purpose };
+            const payload = channel === "email" ? { email: cleanTarget, purpose } : { phone: cleanTarget, purpose };
             try {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 2500);
+                const timer = setTimeout(() => controller.abort(), 2000);
                 const res = await fetch(`${OTP_SERVER_URL}${endpoint}`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
@@ -764,28 +753,28 @@
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok) return { ...data, mode: "server" };
             } catch (_) {}
-            const code = issueLocalOtp(channel, target, purpose);
+            const code = issueLocalOtp(channel, cleanTarget, purpose);
             return { ok: true, mode: "local", demoCode: code };
         }
 
         async function verifyServerOtp(channel, target, code) {
+            const cleanTarget = channel === "sms" ? normalizePhone(target) : String(target || "").trim().toLowerCase();
             const cleanCode = String(code || "").trim();
             if (!cleanCode) throw new Error("OTP দিন");
             try {
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 2500);
+                const timer = setTimeout(() => controller.abort(), 2000);
                 const res = await fetch(`${OTP_SERVER_URL}/api/otp/verify`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ channel, target, code: cleanCode }),
+                    body: JSON.stringify({ channel, target: cleanTarget, code: cleanCode }),
                     signal: controller.signal
                 });
                 clearTimeout(timer);
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok) return true;
             } catch (_) {}
-            const key = `${channel}`;
-            const matched = Object.entries(localOtpStore).find(([k, v]) => k.startsWith(key + ":") && k.endsWith(":" + target) && v.expiresAt > Date.now() && v.code === cleanCode);
+            const matched = Object.entries(localOtpStore).find(([k, v]) => k.startsWith(channel + ":") && k.endsWith(":" + cleanTarget) && v.expiresAt > Date.now() && v.code === cleanCode);
             if (!matched) throw new Error("OTP সঠিক নয় বা মেয়াদ শেষ হয়েছে");
             delete localOtpStore[matched[0]];
             return true;
@@ -834,10 +823,15 @@
         async function sendProfileEmailOTP() {
             const u = getCurrentUser(); if (!u || !u.email) return showToast("No email!", "error");
             try {
-                await requestServerOtp("email", u.email, "email-verify");
+                const info = await requestServerOtp("email", u.email, "email-verify");
                 pendingOtpTarget.profileEmail = u.email;
                 document.getElementById("prof-email-otp-box").classList.remove("hidden");
-                show6DPopup("OTP Sent", `Verification OTP sent to ${u.email}.`, "info");
+                if (info.demoCode) {
+                    document.getElementById("prof-email-otp-input").value = info.demoCode;
+                    show6DPopup("OTP (Local Mode)", `ডেমো OTP: ${info.demoCode}`, "info");
+                } else {
+                    show6DPopup("OTP Sent", `Verification OTP sent to ${u.email}.`, "info");
+                }
             } catch (err) { show6DPopup("Server Error", err.message, "error"); }
         }
         async function verifyProfileEmailOTP() {
@@ -855,10 +849,15 @@
             const email = document.getElementById("forgot-email-input").value.trim().toLowerCase();
             if (!db.users.find(u => (u.email || "").toLowerCase() === email)) return show6DPopup("Not Found", "Email not registered.", "error");
             try {
-                await requestServerOtp("email", email, "password-reset");
+                const info = await requestServerOtp("email", email, "password-reset");
                 pendingOtpTarget.forgotEmail = email;
                 document.getElementById("forgot-reset-step").classList.remove("hidden");
-                show6DPopup("Sent", `OTP sent to ${email}.`, "info");
+                if (info.demoCode) {
+                    document.getElementById("forgot-code-input").value = info.demoCode;
+                    show6DPopup("OTP (Local Mode)", `ডেমো OTP: ${info.demoCode}`, "info");
+                } else {
+                    show6DPopup("Sent", `OTP sent to ${email}.`, "info");
+                }
             } catch (err) { show6DPopup("Server Error", err.message, "error"); }
         }
         async function confirmForgotPasswordReset() {
@@ -870,8 +869,8 @@
         }
 
         async function sendSignupOTP() {
-            const p = document.getElementById("reg-phone").value.trim();
-            if (p.length < 11) return showToast("Enter valid number!", "error");
+            const p = normalizePhone(document.getElementById("reg-phone").value);
+            if (p.length < 10) return showToast("Enter valid number!", "error");
             try {
                 const info = await requestServerOtp("sms", p, "signup");
                 pendingOtpTarget.signup = p;
@@ -885,8 +884,8 @@
             } catch (err) { show6DPopup("Server Error", err.message, "error"); }
         }
         async function sendGatewayOTP() {
-            const n = document.getElementById("gw-number").value.trim();
-            if (n.length < 11) return showToast("Enter valid number!", "error");
+            const n = normalizePhone(document.getElementById("gw-number").value);
+            if (n.length < 10) return showToast("Enter valid number!", "error");
             try {
                 const info = await requestServerOtp("sms", n, "gateway");
                 pendingOtpTarget.gateway = n;
@@ -922,11 +921,11 @@
                 usdToBdtRate: Number(p.usdToBdtRate) > 0 ? Number(p.usdToBdtRate) : 135, language: p.language || "en",
                 currentUserPhone: p.currentUserPhone || null,
                 paymentSettings: { bep20Address: (p.paymentSettings && p.paymentSettings.bep20Address) || defaultDB.paymentSettings.bep20Address, mfsNumbers: (p.paymentSettings && Array.isArray(p.paymentSettings.mfsNumbers)) ? p.paymentSettings.mfsNumbers : [] },
-                users: users.filter(Boolean).map(u => ({ ...u, email: u.email || "", emailVerified: !!u.emailVerified, balance: Number(u.balance) || 0, commission: Number(u.commission) || 0, gateways: Array.isArray(u.gateways) ? u.gateways : [], inbox: Array.isArray(u.inbox) ? u.inbox : [], commissionHistory: Array.isArray(u.commissionHistory) ? u.commissionHistory : [] })),
+                users: users.filter(Boolean).map(u => ({ ...u, phone: normalizePhone(u.phone), email: u.email || "", emailVerified: !!u.emailVerified, balance: Number(u.balance) || 0, commission: Number(u.commission) || 0, gateways: Array.isArray(u.gateways) ? u.gateways : [], inbox: Array.isArray(u.inbox) ? u.inbox : [], commissionHistory: Array.isArray(u.commissionHistory) ? u.commissionHistory : [] })),
                 requests: reqs.filter(Boolean)
             };
         }
-        function loadDB() { try { const r = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_STORAGE_KEY); if (r) { const d = normalizeDBData(JSON.parse(r)); const sp = localStorage.getItem("a9pay_session_phone"); if (!d.currentUserPhone && sp) d.currentUserPhone = sp; return d; } } catch (e) {} return JSON.parse(JSON.stringify(defaultDB)); }
+        function loadDB() { try { const r = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(BACKUP_STORAGE_KEY); if (r) { const d = normalizeDBData(JSON.parse(r)); const sp = normalizePhone(localStorage.getItem("a9pay_session_phone")); if (!d.currentUserPhone && sp) d.currentUserPhone = sp; return d; } } catch (e) {} return JSON.parse(JSON.stringify(defaultDB)); }
         function saveDB() { try { const s = JSON.stringify(db); localStorage.setItem(STORAGE_KEY, s); localStorage.setItem(BACKUP_STORAGE_KEY, s); } catch (e) {} if (isFirebaseConfigured && fbDb && !isApplyingRemoteSync) { try { fbDb.set({ ...db, updatedAt: Date.now() }); } catch (_) {} } }
         function initFirebaseSync() {
             try {
@@ -935,21 +934,24 @@
                 fbDb = firebase.database().ref(FIREBASE_DB_PATH); isFirebaseConfigured = true;
                 fbDb.on("value", s => {
                     const d = s.val(); if (!d) return;
-                    const lp = db.currentUserPhone || localStorage.getItem("a9pay_session_phone") || null;
+                    const lp = normalizePhone(db.currentUserPhone || localStorage.getItem("a9pay_session_phone") || "");
                     const localUsers = Array.isArray(db.users) ? db.users : [];
                     isApplyingRemoteSync = true;
                     const normalized = normalizeDBData(d);
                     if ((!normalized.users || normalized.users.length === 0) && localUsers.length > 0) {
                         normalized.users = localUsers;
                     }
-                    db = { ...normalized, currentUserPhone: lp };
+                    db = { ...normalized, currentUserPhone: lp || null };
                     isApplyingRemoteSync = false;
                     if (!document.getElementById("admin-panel-container").classList.contains("hidden")) renderAdminPanel(); else checkSessionAndRender();
                 });
             } catch (e) {}
         }
 
-        function getCurrentUser() { return db.currentUserPhone ? db.users.find(u => u.phone === db.currentUserPhone) || null : null; }
+        function getCurrentUser() {
+            const target = normalizePhone(db.currentUserPhone);
+            return target ? db.users.find(u => normalizePhone(u.phone) === target) || null : null;
+        }
         function formatAmountPlain(n) { return (Number(n) || 0).toLocaleString("en-US"); }
         function recordDailyCommission(u, a) { if (!u || a <= 0) return; if (!Array.isArray(u.commissionHistory)) u.commissionHistory = []; const k = getTodayDateKey(), ex = u.commissionHistory.find(i => i.date === k); if (ex) ex.amount += a; else u.commissionHistory.unshift({ date: k, amount: a }); }
         function claimCommission() { const u = getCurrentUser(); if (!u) return; const c = Number(u.commission) || 0; if (c <= 0) return show6DPopup("No Commission", "0.00 commission.", "info"); u.balance += c; u.commission = 0; sendInboxMessage(u, "Commission Claimed", `৳${formatAmountPlain(c)} added.`, "balance"); saveDB(); syncUserUI(); show6DPopup("Claimed!", `৳${formatAmountPlain(c)} added.`, "success"); }
@@ -975,15 +977,27 @@
 
         async function handleRegister(e) {
             e.preventDefault();
-            const name = document.getElementById("reg-name").value.trim(), phone = document.getElementById("reg-phone").value.trim(), email = document.getElementById("reg-email").value.trim().toLowerCase(), pass = document.getElementById("reg-pass").value, cpass = document.getElementById("reg-confirm-pass").value, otp = document.getElementById("reg-otp-input").value.trim();
+            const name = document.getElementById("reg-name").value.trim(), phone = normalizePhone(document.getElementById("reg-phone").value), email = document.getElementById("reg-email").value.trim().toLowerCase(), pass = document.getElementById("reg-pass").value, cpass = document.getElementById("reg-confirm-pass").value, otp = document.getElementById("reg-otp-input").value.trim();
             if (pass !== cpass) return show6DPopup("Mismatch", "Passwords do not match.", "error");
             try { await verifyServerOtp("sms", pendingOtpTarget.signup || phone, otp); } catch (err) { return show6DPopup("OTP Error", err.message, "error"); }
-            if (db.users.some(u => u.phone === phone || (email && u.email === email))) return show6DPopup("Exists", "Already registered.", "error");
+            if (db.users.some(u => normalizePhone(u.phone) === phone || (email && u.email === email))) return show6DPopup("Exists", "Already registered.", "error");
             db.users.push({ name, phone, email, emailVerified: false, password: pass, balance: 0, commission: 0, commissionHistory: [], gateways: [], inbox: [], kycStatus: "Unverified", kycData: null, banned: false });
-            db.currentUserPhone = phone; saveDB(); e.target.reset(); checkSessionAndRender(); show6DPopup("Success!", "Account registered.", "success");
+            db.currentUserPhone = phone; try { localStorage.setItem("a9pay_session_phone", phone); } catch (_) {}
+            saveDB(); e.target.reset(); checkSessionAndRender(); switchUserTab("home"); show6DPopup("Success!", "Account registered.", "success");
         }
-        function handleLogin(e) { e.preventDefault(); const idf = document.getElementById("login-identifier").value.trim().toLowerCase(), p = document.getElementById("login-pass").value; const u = (db.users || []).find(x => (String(x.phone || "").toLowerCase() === idf || String(x.email || "").toLowerCase() === idf) && x.password === p); if (!u) return show6DPopup("Failed", "Invalid credentials!", "error"); if (u.banned) return show6DPopup("Banned", "Account suspended.", "error"); db.currentUserPhone = u.phone; try { localStorage.setItem("a9pay_session_phone", u.phone); } catch (e) {} saveDB(); checkSessionAndRender(); switchUserTab("home"); }
-        function handleLogout() { db.currentUserPhone = null; try { localStorage.removeItem("a9pay_session_phone"); } catch (e) {} saveDB(); checkSessionAndRender(); }
+        function handleLogin(e) {
+            e.preventDefault();
+            const rawIdf = document.getElementById("login-identifier").value.trim().toLowerCase();
+            const normIdf = normalizePhone(rawIdf);
+            const p = document.getElementById("login-pass").value;
+            const u = (db.users || []).find(x => ((normIdf && normalizePhone(x.phone) === normIdf) || String(x.email || "").toLowerCase() === rawIdf) && x.password === p);
+            if (!u) return show6DPopup("Failed", "Invalid credentials!", "error");
+            if (u.banned) return show6DPopup("Banned", "Account suspended.", "error");
+            db.currentUserPhone = normalizePhone(u.phone);
+            try { localStorage.setItem("a9pay_session_phone", db.currentUserPhone); } catch (_) {}
+            saveDB(); checkSessionAndRender(); switchUserTab("home");
+        }
+        function handleLogout() { db.currentUserPhone = null; try { localStorage.removeItem("a9pay_session_phone"); } catch (_) {} saveDB(); checkSessionAndRender(); }
         function checkSessionAndRender() { const u = getCurrentUser(); document.getElementById("auth-screen").classList.toggle("hidden", !!u); document.getElementById("main-app-view").classList.toggle("hidden", !u); document.getElementById("bottom-nav").classList.toggle("hidden", !u); if (u) { setLanguage(db.language || "en"); syncUserUI(); } }
         function switchUserTab(t) { ["home", "requests", "gateways", "commission", "settings"].forEach(x => { document.getElementById(`tab-${x}`).classList.toggle("hidden", x !== t); document.getElementById(`nav-${x}`).className = x === t ? "nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-indigo-600 bg-indigo-50" : "nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500"; }); }
 
@@ -999,7 +1013,7 @@
 
         async function addUserGateway(e) {
             e.preventDefault(); const u = getCurrentUser(); if (!u) return;
-            const num = document.getElementById("gw-number").value.trim(), code = document.getElementById("gw-otp-input").value.trim();
+            const num = normalizePhone(document.getElementById("gw-number").value), code = document.getElementById("gw-otp-input").value.trim();
             try { await verifyServerOtp("sms", pendingOtpTarget.gateway || num, code); } catch (err) { return show6DPopup("OTP Error", err.message, "error"); }
             u.gateways.unshift({ id: Date.now(), provider: document.getElementById("gw-provider").value, type: document.getElementById("gw-type").value, number: num, status: "Active" });
             document.getElementById("gw-otp-wrapper").classList.add("hidden"); document.getElementById("gw-number").value = ""; document.getElementById("gw-otp-input").value = "";
@@ -1011,7 +1025,7 @@
         let kycFront = "", kycBack = "";
         function previewKYCImage(e, s) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { if (s === 'front') { kycFront = ev.target.result; document.getElementById("preview-nid-front").src = kycFront; document.getElementById("preview-nid-front").classList.remove("hidden"); document.getElementById("placeholder-nid-front").classList.add("hidden"); } else { kycBack = ev.target.result; document.getElementById("preview-nid-back").src = kycBack; document.getElementById("preview-nid-back").classList.remove("hidden"); document.getElementById("placeholder-nid-back").classList.add("hidden"); } }; r.readAsDataURL(f); }
         function submitKYC(e) { e.preventDefault(); const u = getCurrentUser(); if (!u) return; if (!kycFront || !kycBack) return show6DPopup("Missing", "Upload NID photos.", "error"); u.kycStatus = "Pending"; u.kycData = { nidName: document.getElementById("kyc-nid-name").value.trim(), nidNumber: document.getElementById("kyc-nid-number").value.trim(), frontImg: kycFront, backImg: kycBack }; saveDB(); syncUserUI(); show6DPopup("Submitted!", "KYC submitted.", "success"); }
-        function handleChangeNumber(e) { e.preventDefault(); const u = getCurrentUser(); if (u) { u.phone = document.getElementById("new-phone-input").value.trim(); db.currentUserPhone = u.phone; saveDB(); syncUserUI(); show6DPopup("Updated", "Number updated.", "success"); } }
+        function handleChangeNumber(e) { e.preventDefault(); const u = getCurrentUser(); if (u) { u.phone = normalizePhone(document.getElementById("new-phone-input").value); db.currentUserPhone = u.phone; try { localStorage.setItem("a9pay_session_phone", u.phone); } catch (_) {} saveDB(); syncUserUI(); show6DPopup("Updated", "Number updated.", "success"); } }
         function handleChangePassword(e) { e.preventDefault(); const u = getCurrentUser(); if (u && document.getElementById("old-pass-input").value === u.password) { u.password = document.getElementById("new-pass-input").value; saveDB(); e.target.reset(); show6DPopup("Updated", "Password changed.", "success"); } else show6DPopup("Error", "Wrong current password.", "error"); }
 
         function syncUserUI() {
@@ -1028,14 +1042,14 @@
             document.getElementById("comm-rate-display").textContent = db.globalCommissionRate;
             document.getElementById("display-active-gateways").textContent = u.gateways.length;
             document.getElementById("gw-count-badge").textContent = `${u.gateways.length} Active`;
-            document.getElementById("display-today-success-tx").textContent = db.requests.filter(r => r.userPhone === u.phone && r.status === "Approved").length;
+            document.getElementById("display-today-success-tx").textContent = db.requests.filter(r => normalizePhone(r.userPhone) === normalizePhone(u.phone) && r.status === "Approved").length;
             document.getElementById("header-kyc-badge").textContent = u.kycStatus;
             document.getElementById("settings-kyc-status").textContent = `KYC: ${u.kycStatus}`;
             const un = (u.inbox || []).filter(m => m.unread).length;
             const b = document.getElementById("inbox-unread-badge"); b.textContent = un; b.classList.toggle("hidden", un === 0);
             document.getElementById("commission-history-list").innerHTML = (u.commissionHistory || []).map((i, idx) => `<div class="flex justify-between py-2 border-b border-dashed border-slate-200"><span>${idx + 1}. ${i.date}</span><span class="font-bold text-emerald-600">৳ ${i.amount.toLocaleString()}</span></div>`).join("") || `<p class="text-slate-400 text-xs">No records.</p>`;
             document.getElementById("gateways-list").innerHTML = u.gateways.map(g => `<div class="card-6d-white rounded-2xl p-3 flex justify-between items-center"><div><h4 class="text-sm font-bold text-slate-900">${g.provider} (${g.type})</h4><p class="text-xs font-mono text-indigo-600">${g.number}</p></div><button onclick="deleteUserGateway(${g.id})" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-bold">Delete</button></div>`).join("") || `<p class="text-center text-xs text-slate-400 p-4">No gateways.</p>`;
-            document.getElementById("user-requests-history").innerHTML = db.requests.filter(r => r.userPhone === u.phone).map(r => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between text-xs"><div><b>${r.type}</b> • ${r.methodOrPlatform}<p class="text-[10px] text-slate-500">Trx: ${r.trxId}</p></div><div class="text-right"><b>৳${r.amount.toLocaleString()}</b><p class="text-[10px] text-emerald-600">${r.status}</p></div></div>`).join("") || `<p class="text-center text-xs text-slate-400 p-4">No transactions.</p>`;
+            document.getElementById("user-requests-history").innerHTML = db.requests.filter(r => normalizePhone(r.userPhone) === normalizePhone(u.phone)).map(r => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between text-xs"><div><b>${r.type}</b> • ${r.methodOrPlatform}<p class="text-[10px] text-slate-500">Trx: ${r.trxId}</p></div><div class="text-right"><b>৳${r.amount.toLocaleString()}</b><p class="text-[10px] text-emerald-600">${r.status}</p></div></div>`).join("") || `<p class="text-center text-xs text-slate-400 p-4">No transactions.</p>`;
         }
 
         function renderAdminPanel() {
@@ -1052,10 +1066,8 @@
             document.getElementById("admin-requests-list").innerHTML = db.requests.filter(r => r.category !== "AdminTx").map(r => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs"><div><b>${r.methodOrPlatform}</b> (${r.userName})<p class="text-slate-500">Trx: ${r.trxId} • ৳${r.amount.toLocaleString()}</p></div><div class="flex gap-1.5">${r.status === 'Pending' ? `<button onclick="adminDecideRequest(${r.id},'Approved')" class="btn-6d btn-3d-emerald px-2.5 py-1 rounded-lg text-white font-bold">Approve</button><button onclick="adminDecideRequest(${r.id},'Rejected')" class="btn-6d btn-3d-rose px-2.5 py-1 rounded-lg text-white font-bold">Reject</button>` : r.status}</div></div>`).join("") || `<p class="text-xs text-slate-400 text-center">No requests.</p>`;
             document.getElementById("admin-mfs-numbers-list").innerHTML = (db.paymentSettings.mfsNumbers || []).map(n => `<div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-xs"><span class="font-mono"><b>${n.provider}</b> • ${n.number}</span><div class="flex gap-1.5"><button onclick="copyRawString('${n.number}')" class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-bold">Copy</button><button onclick="adminDeleteMfsNumber(${n.id})" class="text-rose-600 font-bold text-[10px]">Del</button></div></div>`).join("");
 
-            // Active Gateways: compact mobile-friendly + Copy number button
             document.getElementById("admin-all-gateways-list").innerHTML = allGw.map((i, idx) => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"><div class="flex items-center justify-between gap-2"><div><b>${i.provider}</b> (${i.type}) • <span class="font-mono text-indigo-700">${i.number}</span></div><button onclick="copyRawString('${i.number}')" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold shrink-0">Copy</button></div><div class="flex items-center gap-1.5"><input type="number" id="gw-req-amt-${idx}" placeholder="Amt" class="w-20 min-w-0 px-2 py-1.5 rounded-lg input-6d-white text-xs"><input type="text" id="gw-req-trx-${idx}" placeholder="TRX" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg input-6d-white text-xs"><button onclick="adminSendGatewayTxToUser('${i.userPhone}','${i.provider}','${i.number}',${idx})" class="btn-6d btn-3d-emerald px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white shrink-0">Submit</button></div></div>`).join("") || `<p class="text-xs text-slate-400 text-center">No active gateways.</p>`;
 
-            // Users: compact mobile-friendly New Balance & Commission update
             document.getElementById("admin-users-list").innerHTML = db.users.map((u, i) => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"><p class="font-bold text-slate-900">${u.name} • <span class="font-mono text-indigo-600">${u.phone}</span></p><p class="text-[11px] text-slate-600">Pass: ${u.password} • Bal: ৳${u.balance} • Comm: ৳${u.commission}</p><div class="flex items-center gap-1.5"><input type="number" id="admin-bal-input-${i}" placeholder="Bal" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg input-6d-white text-xs"><input type="number" id="admin-comm-input-${i}" placeholder="Comm" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg input-6d-white text-xs"><button onclick="adminUpdateUserWallet('${u.phone}',${i})" class="btn-6d btn-3d-blue px-2.5 py-1.5 rounded-lg text-[10px] font-bold text-white shrink-0">Update</button></div></div>`).join("");
 
             document.getElementById("admin-kyc-list").innerHTML = db.users.filter(u => u.kycData).map(u => `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs"><p><b>${u.kycData.nidName}</b> (${u.phone}) • NID: ${u.kycData.nidNumber}</p><div class="grid grid-cols-2 gap-2"><img src="${u.kycData.frontImg}" class="h-24 w-full object-cover rounded-xl"><img src="${u.kycData.backImg}" class="h-24 w-full object-cover rounded-xl"></div><div class="flex gap-2"><button onclick="adminDecideKYC('${u.phone}','Verified')" class="btn-6d btn-3d-emerald px-3 py-1 rounded-lg text-white font-bold">Approve</button><button onclick="adminDecideKYC('${u.phone}','Rejected')" class="btn-6d btn-3d-rose px-3 py-1 rounded-lg text-white font-bold">Reject</button></div></div>`).join("") || `<p class="text-xs text-slate-400 text-center">No KYC.</p>`;
@@ -1064,11 +1076,11 @@
 
         function adminAddMfsNumber(e) { e.preventDefault(); db.paymentSettings.mfsNumbers.push({ id: Date.now(), provider: document.getElementById("admin-mfs-provider").value, type: document.getElementById("admin-mfs-type").value, number: document.getElementById("admin-mfs-number").value.trim() }); document.getElementById("admin-mfs-number").value = ""; saveDB(); renderAdminPanel(); showToast("Added!", "success"); }
         function adminDeleteMfsNumber(id) { db.paymentSettings.mfsNumbers = db.paymentSettings.mfsNumbers.filter(n => n.id !== id); saveDB(); renderAdminPanel(); }
-        function adminSendGatewayTxToUser(phone, prov, num, idx) { const a = parseFloat(document.getElementById(`gw-req-amt-${idx}`).value), t = document.getElementById(`gw-req-trx-${idx}`).value.trim(), u = db.users.find(x => x.phone === phone); if (!u || isNaN(a) || !t) return showToast("Invalid", "error"); const c = Number(((a * db.globalCommissionRate) / 100).toFixed(2)); u.balance -= a; u.commission += c; recordDailyCommission(u, c); db.requests.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, category: "AdminTx", type: `Success (+${db.globalCommissionRate}% Comm)`, methodOrPlatform: `${prov} (${num})`, amount: a, trxId: t, status: "Approved", dateKey: getTodayDateKey() }); sendInboxMessage(u, "Tx & Comm", `৳${a} processed, +৳${c} comm.`, "tx"); saveDB(); renderAdminPanel(); showToast("Submitted!", "success"); }
-        function adminDecideRequest(id, d) { const r = db.requests.find(x => x.id === id); if (!r) return; r.status = d; const u = db.users.find(x => x.phone === r.userPhone); if (d === 'Approved' && u) { u.balance += r.amount; sendInboxMessage(u, "Top-Up Approved", `৳${r.amount} added.`, "balance"); } saveDB(); renderAdminPanel(); }
-        function adminUpdateUserWallet(p, i) { const u = db.users.find(x => x.phone === p), b = document.getElementById(`admin-bal-input-${i}`).value, c = document.getElementById(`admin-comm-input-${i}`).value; if (b !== "") u.balance = parseFloat(b); if (c !== "") { const ac = parseFloat(c); u.commission += ac; recordDailyCommission(u, ac); } saveDB(); renderAdminPanel(); showToast("Updated!", "success"); }
-        function adminDecideKYC(p, s) { const u = db.users.find(x => x.phone === p); if (u) { u.kycStatus = s; sendInboxMessage(u, "KYC", `KYC is ${s}.`, "kyc"); saveDB(); renderAdminPanel(); } }
-        function adminToggleBanUser(p) { const u = db.users.find(x => x.phone === p); if (u) { u.banned = !u.banned; saveDB(); renderAdminPanel(); } }
+        function adminSendGatewayTxToUser(phone, prov, num, idx) { const a = parseFloat(document.getElementById(`gw-req-amt-${idx}`).value), t = document.getElementById(`gw-req-trx-${idx}`).value.trim(), u = db.users.find(x => normalizePhone(x.phone) === normalizePhone(phone)); if (!u || isNaN(a) || !t) return showToast("Invalid", "error"); const c = Number(((a * db.globalCommissionRate) / 100).toFixed(2)); u.balance -= a; u.commission += c; recordDailyCommission(u, c); db.requests.unshift({ id: Date.now(), userPhone: u.phone, userName: u.name, category: "AdminTx", type: `Success (+${db.globalCommissionRate}% Comm)`, methodOrPlatform: `${prov} (${num})`, amount: a, trxId: t, status: "Approved", dateKey: getTodayDateKey() }); sendInboxMessage(u, "Tx & Comm", `৳${a} processed, +৳${c} comm.`, "tx"); saveDB(); renderAdminPanel(); showToast("Submitted!", "success"); }
+        function adminDecideRequest(id, d) { const r = db.requests.find(x => x.id === id); if (!r) return; r.status = d; const u = db.users.find(x => normalizePhone(x.phone) === normalizePhone(r.userPhone)); if (d === 'Approved' && u) { u.balance += r.amount; sendInboxMessage(u, "Top-Up Approved", `৳${r.amount} added.`, "balance"); } saveDB(); renderAdminPanel(); }
+        function adminUpdateUserWallet(p, i) { const u = db.users.find(x => normalizePhone(x.phone) === normalizePhone(p)), b = document.getElementById(`admin-bal-input-${i}`).value, c = document.getElementById(`admin-comm-input-${i}`).value; if (b !== "") u.balance = parseFloat(b); if (c !== "") { const ac = parseFloat(c); u.commission += ac; recordDailyCommission(u, ac); } saveDB(); renderAdminPanel(); showToast("Updated!", "success"); }
+        function adminDecideKYC(p, s) { const u = db.users.find(x => normalizePhone(x.phone) === normalizePhone(p)); if (u) { u.kycStatus = s; sendInboxMessage(u, "KYC", `KYC is ${s}.`, "kyc"); saveDB(); renderAdminPanel(); } }
+        function adminToggleBanUser(p) { const u = db.users.find(x => normalizePhone(x.phone) === normalizePhone(p)); if (u) { u.banned = !u.banned; saveDB(); renderAdminPanel(); } }
         function adminSavePaymentSettings(e) { e.preventDefault(); db.paymentSettings.bep20Address = document.getElementById("admin-cfg-bep20").value.trim(); db.usdToBdtRate = parseFloat(document.getElementById("admin-cfg-usd-rate").value); saveDB(); renderAdminPanel(); showToast("Saved!", "success"); }
         function adminUpdateCommissionRate(e) { e.preventDefault(); db.globalCommissionRate = parseFloat(document.getElementById("admin-cfg-comm-rate").value); saveDB(); renderAdminPanel(); showToast("Updated!", "success"); }
         function adminUpdatePin(e) { e.preventDefault(); db.adminPin = document.getElementById("admin-new-pin").value.trim(); saveDB(); e.target.reset(); showToast("Updated!", "success"); }
